@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Subir Libro</title>
+</head>
+<body>
+  <h1>Subir Libro</h1>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>
+      {{ form.nombre.label_tag }}<br>
+      {{ form.nombre }}<br>
+      {{ form.nombre.errors }}
+    </p>
+    <p>
+      {{ form.descripcion.label_tag }}<br>
+      {{ form.descripcion }}<br>
+      {{ form.descripcion.errors }}
+    </p>
+    <p>
+      {{ form.imagen.label_tag }} (solo imágenes)<br>
+      {{ form.imagen }}<br>
+      {{ form.imagen.errors }}
+    </p>
+    <p>
+      {{ form.archivo_pdf.label_tag }} (solo PDF)<br>
+      {{ form.archivo_pdf }}<br>
+      {{ form.archivo_pdf.errors }}
+    </p>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>

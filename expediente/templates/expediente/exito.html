@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Libro Enviado</title>
+</head>
+<body>
+  <h1>Libro recibido </h1>
+
+  <p><strong>Nombre:</strong> {{ nombre }}</p>
+  <p><strong>Descripción:</strong> {{ descripcion }}</p>
+
+  <h3>Imagen </h3>
+  <p>Archivo: {{ imagen_info.name }}</p>
+  <p>Tamaño (bytes): {{ imagen_info.size }}</p>
+  <p>Tipo: {{ imagen_info.content_type }}</p>
+
+  {% if imagen_preview %}
+    <h4>Vista previa de la imagen:</h4>
+    <img src="{{ imagen_preview }}" alt="preview" style="max-width:300px;">
+  {% endif %}
+
+  <h3>PDF </h3>
+  <p>Archivo: {{ pdf_info.name }}</p>
+  <p>Tamaño (bytes): {{ pdf_info.size }}</p>
+  <p>Tipo: {{ pdf_info.content_type }}</p>
+
+  <p><a href="{% url 'subir_documento' %}">Volver al formulario</a></p>
+</body>
+</html>
